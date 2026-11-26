@@ -1,8 +1,10 @@
 # ScopeForge Lite (MIT)
 
-Free zero-dependency Client Scope Creep & Quote Sanity Calculator.
+**[Open Live Scope Creep Calculator](https://tolga571.github.io/scopeforge-lite/)** · **[Get ScopeForge Pro ($2.40 launch w/ `SCOPE40`)](https://jumpertheme.gumroad.com/l/scopeforge-pro/SCOPE40)**
 
-Live interactive demo: https://tolga571.github.io/scopeforge-lite/
+![ScopeForge Pro Preview](assets/preview.png)
+
+Free zero-dependency Client Scope Creep & Quote Sanity Calculator.
 
 ## What it calculates
 - Compares a naive `Hours x Rate` estimate against risk-adjusted WBS quoting (`1.0x`, `1.25x`, `1.6x`) + a `15%` contingency buffer.
