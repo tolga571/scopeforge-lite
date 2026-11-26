@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScopeForge Lite — Free Scope Creep &amp; Client Quote Sanity Calculator (MIT)</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #fdfcf9;
+      --raised: #efebe2;
+      --ink: #1b1917;
+      --ink-2: #575148;
+      --muted: #787166;
+      --line: rgba(27, 25, 23, 0.11);
+      --accent: #166534;
+      --accent-hover: #14532d;
+      --accent-ink: #ffffff;
+      --bad: #991b1b;
+      --bad-bg: rgba(153, 27, 27, 0.08);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      --bg: #141413;
+      --surface: #1b1b19;
+      --raised: #242320;
+      --ink: #efece6;
+      --ink-2: #c2bcb1;
+      --muted: #8e887e;
+      --line: rgba(239, 236, 230, 0.12);
+      --accent: #15803d;
+      --accent-hover: #166534;
+      --bad: #f87171;
+      --bad-bg: rgba(248, 113, 113, 0.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+    .badge-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); display: inline-block; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--ink); font-weight: 500;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn:hover { background: var(--raised); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .lead { color: var(--ink-2); margin: 0 0 24px; max-width: 68ch; }
+
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; color: var(--ink-2); margin-bottom: 4px; font-weight: 500; }
+    .ctl {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    }
+
+    .stat-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 10px 0; border-bottom: 1px solid var(--line);
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .loss-box {
+      margin-top: 14px; padding: 12px; border-radius: 8px;
+      background: var(--bad-bg); color: var(--bad); font-size: 13px; font-weight: 500;
+    }
+
+    .promo {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>ScopeForge Lite (MIT)</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="themeBtn" class="btn" type="button">Dark Mode</button>
+        <a class="btn" href="https://github.com/tolga571/scopeforge-lite" target="_blank" rel="noopener">GitHub MIT Source</a>
+        <a class="btn btn-primary" href="https://jumpertheme.gumroad.com/l/scopeforge-pro/SCOPE40" target="_blank" rel="noopener">Get Full Pro Studio ($2.40 w/ SCOPE40)</a>
+      </div>
+    </header>
+
+    <h1>Freelance Scope Creep &amp; Quote Sanity Calculator</h1>
+    <p class="lead">
+      See what unbuffered client requests, missing risk multipliers, gateway fees, and taxes actually do to your realized hourly rate before you send a proposal.
+    </p>
+
+    <div class="grid">
+      <section class="card">
+        <div class="field">
+          <label for="baseHours">Estimated Build Hours</label>
+          <input id="baseHours" class="ctl num" type="number" min="4" step="2" value="60" />
+        </div>
+        <div class="field">
+          <label for="rate">Target Hourly Rate (USD)</label>
+          <input id="rate" class="ctl num" type="number" min="15" step="5" value="85" />
+        </div>
+        <div class="field">
+          <label for="complexity">Technical Complexity Multiplier</label>
+          <select id="complexity" class="ctl">
+            <option value="1">1.0x Standard Known Scope</option>
+            <option value="1.25" selected>1.25x Auth / Payments / Webhooks</option>
+            <option value="1.6">1.6x Legacy Migration / Uncharted APIs</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="creepPct">Expected Unpaid Revision Creep (%)</label>
+          <input id="creepPct" class="ctl num" type="number" min="0" max="80" value="25" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="deductPct">Tax Reserve + Payment Fees (%)</label>
+          <input id="deductPct" class="ctl num" type="number" min="0" max="60" value="28" />
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="stat-row">
+          <span>Naive Quote (Base Hrs × Rate)</span>
+          <strong id="naiveQuote" class="num">$5,100</strong>
+        </div>
+        <div class="stat-row">
+          <span>Protected ScopeForge Quote (+Buffer)</span>
+          <strong id="protectedQuote" class="num">$7,331</strong>
+        </div>
+        <div class="stat-row">
+          <span>40% Upfront Deposit to Request</span>
+          <strong id="depositAmt" class="num">$2,933</strong>
+        </div>
+        <div class="stat-row">
+          <span>If Client Creeps Without SOW Terms</span>
+          <strong id="naiveNetRate" class="num">$39.17/hr net</strong>
+        </div>
+        <div class="stat-row">
+          <span>With Protected Quote &amp; Guardrails</span>
+          <strong id="protNetRate" class="num" style="color:var(--accent);">$70.38/hr net</strong>
+        </div>
+        <div id="leakAlert" class="loss-box">
+          Unbuffered quoting costs you $2,231 in margin exposure on this engagement.
+        </div>
+      </section>
+    </div>
+
+    <section class="promo">
+      <div>
+        <strong style="font-size:16px;">Need the complete Proposal Studio + Print PDF SOW + 2026 Excel Margin Engine?</strong>
+        <div style="color:var(--ink-2);margin-top:4px;">
+          ScopeForge Pro includes the EN/TR offline Studio App, 5-tab formula Excel quote workbook, MSA/SOW/Change-Order contracts, Obsidian Vault &amp; AI Estimator rules (`SCOPE40` = 40% off -> $2.40).
+        </div>
+      </div>
+      <a class="btn btn-primary" href="https://jumpertheme.gumroad.com/l/scopeforge-pro/SCOPE40" target="_blank" rel="noopener">Unlock ScopeForge Pro ($2.40)</a>
+    </section>
+  </div>
+
+  <script>
+    const els = ["baseHours", "rate", "complexity", "creepPct", "deductPct"].map(id => document.getElementById(id));
+    function recalc() {
+      const hrs = Math.max(1, Number(document.getElementById("baseHours").value) || 1);
+      const rate = Math.max(1, Number(document.getElementById("rate").value) || 1);
+      const comp = Math.max(1, Number(document.getElementById("complexity").value) || 1);
+      const creep = Math.max(0, Number(document.getElementById("creepPct").value) || 0) / 100;
+      const deduct = Math.min(0.85, Math.max(0, Number(document.getElementById("deductPct").value) || 0) / 100);
+
+      const naive = hrs * rate;
+      const riskHrs = hrs * comp;
+      const protectedQ = riskHrs * rate * 1.15;
+      const deposit = protectedQ * 0.4;
+
+      const actualHrsWithCreep = riskHrs * (1 + creep);
+      const naiveNetHourly = (naive * (1 - deduct)) / actualHrsWithCreep;
+      const protNetHourly = (protectedQ * (1 - deduct)) / riskHrs;
+      const leak = Math.max(0, Math.round(protectedQ - naive));
+
+      document.getElementById("naiveQuote").textContent = "$" + Math.round(naive).toLocaleString("en-US");
+      document.getElementById("protectedQuote").textContent = "$" + Math.round(protectedQ).toLocaleString("en-US");
+      document.getElementById("depositAmt").textContent = "$" + Math.round(deposit).toLocaleString("en-US");
+      document.getElementById("naiveNetRate").textContent = "$" + naiveNetHourly.toFixed(2) + "/hr net";
+      document.getElementById("protNetRate").textContent = "$" + protNetHourly.toFixed(2) + "/hr net";
+      document.getElementById("leakAlert").textContent =
+        "Unbuffered quoting leaves $" + leak.toLocaleString("en-US") + " of margin and scope exposure unprotected.";
+    }
+    els.forEach(el => el.addEventListener("input", recalc));
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", cur);
+      document.getElementById("themeBtn").textContent = cur === "dark" ? "Light Mode" : "Dark Mode";
+    });
+    recalc();
+  </script>
+</body>
+</html>
