@@ -1,6 +1,6 @@
 # ScopeForge Lite (MIT)
 
-**[Open Live Scope Creep Calculator](https://tolga571.github.io/scopeforge-lite/)** · **[Get ScopeForge Pro ($2.40 launch w/ `SCOPE40`)](https://jumpertheme.gumroad.com/l/scopeforge-pro/SCOPE40)**
+**[Open Live Scope Creep Calculator](https://tolga571.github.io/scopeforge-lite/)** · **[Get ScopeForge Pro ($1.60 launch w/ `FIRST10`)](https://jumpertheme.gumroad.com/l/scopeforge-pro/FIRST10)**
 
 ![ScopeForge Pro Preview](assets/preview.png)
 
